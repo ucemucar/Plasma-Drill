@@ -1,0 +1,50 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:plasmadrill}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+
+    hikari:
+      minimum-idle: 20
+      maximum-pool-size: 100
+      idle-timeout: 300000
+      pool-name: PlasmaDrillPool
+      max-lifetime: 1200000
+      connection-timeout: 30000
+      leak-detection-threshold: 60000
+      auto-commit: false
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+        generate_statistics: true
+        format_sql: true
+
+# AWS RDS optimizations
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,hikaricp
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.hibernate.SQL: WARN
+    org.springframework.web: INFO
+    com.zaxxer.hikari: DEBUG
+    com.ucemucar.plasmadrill: DEBUG
+
+plasma:
+  batch-size: 1000
